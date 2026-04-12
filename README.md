@@ -77,6 +77,7 @@ If the WebSocket server is on a different host/port, copy `frontend/.env.example
 - `USE_MOCK` (default: `true`)
 - `CRIC_API_KEY` (optional, for live CricAPI)
 - `CRIC_API_URL` (default: `https://api.cricapi.com/v1/currentMatches`)
+- `CRIC_API_OFFSET` (default: `0`)
 
 ### Analytics / Prediction / Broadcaster
 

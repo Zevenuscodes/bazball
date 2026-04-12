@@ -9,6 +9,7 @@ const POLL_INTERVAL = Number(process.env.POLL_INTERVAL || 10000);
 const USE_MOCK = process.env.USE_MOCK === "true";
 const CRIC_API_URL =
   process.env.CRIC_API_URL || "https://api.cricapi.com/v1/currentMatches";
+const CRIC_API_OFFSET = process.env.CRIC_API_OFFSET || "0";
 const CRIC_API_KEY = process.env.CRIC_API_KEY;
 const ALLOW_MOCK_FALLBACK =
   process.env.ALLOW_MOCK_FALLBACK !== undefined
@@ -285,7 +286,15 @@ const fetchCricApi = async () => {
     return null;
   }
   try {
-    const response = await fetch(`${CRIC_API_URL}?apikey=${CRIC_API_KEY}`);
+    const params = new URLSearchParams({
+      apikey: CRIC_API_KEY,
+      offset: CRIC_API_OFFSET
+    });
+    const response = await fetch(`${CRIC_API_URL}?${params.toString()}`);
+    if (!response.ok) {
+      console.warn(`[ingestor] CricAPI request failed (${response.status}).`);
+      return null;
+    }
     const data = await response.json();
     if (!data?.data?.length) return null;
     if (hasFilters()) {
