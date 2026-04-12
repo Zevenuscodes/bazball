@@ -13,8 +13,3 @@ pnpm-debug.log*
 *.log
 coverage/
 DATA/
-
-# Local/derived data (do not commit)
-data/
-**/data/
-**/data/*.json
