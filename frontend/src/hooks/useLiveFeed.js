@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { mockMatches, mockPredictions } from "../data/mockLive.js";
+import { mockMatches, mockPredictions } from "../mockdata/mockLive.js";
 
-const DEFAULT_WS = "ws://localhost:8080";
+const DEFAULT_WS = "ws://10.80.8.8:8080";
 
 export const useLiveFeed = () => {
   const [matches, setMatches] = useState(mockMatches);
@@ -10,10 +10,10 @@ export const useLiveFeed = () => {
   const wsRef = useRef(null);
 
   useEffect(() => {
-    const url = import.meta.env.VITE_WS_URL || DEFAULT_WS;
+    const url = import.meta.env.VITE_WS_URL;
     const ws = new WebSocket(url);
     wsRef.current = ws;
-
+    console.log("Connecting to WS at", url);
     ws.onopen = () => setConnected(true);
     ws.onclose = () => setConnected(false);
     ws.onerror = () => setConnected(false);

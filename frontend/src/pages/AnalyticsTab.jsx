@@ -13,7 +13,7 @@ import {
   PolarAngleAxis,
   PolarGrid
 } from "recharts";
-import { mockAnalytics } from "../data/mockLive.js";
+import { mockAnalytics } from "../mockdata/mockLive.js";
 
 const Card = ({ title, children }) => (
   <div className="glass-panel rounded-2xl p-5">
