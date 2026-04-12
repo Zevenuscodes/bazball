@@ -4,7 +4,7 @@ import { createClient } from "redis";
 const RAW_TOPIC = "RAW_SCORES";
 const LIVE_TOPIC = "LIVE_ANALYTICS";
 
-const REDIS_URL = process.env.REDIS_URL || "redis://localhost:6379";
+const REDIS_URL = process.env.REDIS_URL;
 
 const subscriber = createClient({ url: REDIS_URL });
 const publisher = createClient({ url: REDIS_URL });
