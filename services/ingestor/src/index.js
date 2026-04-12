@@ -192,6 +192,11 @@ const advanceMock = () => {
   mockState.score.runs += runsThisBall;
   const totalBalls = Math.round(mockState.score.overs * 6) + 1;
   mockState.score.overs = Math.round((totalBalls / 6) * 10) / 10;
+  // Always update lastOver to force change detection
+  const lastOverArray = (mockState.lastOver || "").split(" ");
+  lastOverArray.push(wicket ? "W" : String(runsThisBall));
+  mockState.lastOver = lastOverArray.slice(-6).join(" ");
+
   return {
     ...mockState,
     lastOver: mockState.lastOver
@@ -218,8 +223,8 @@ const simulateLocalMatch = (state) => {
   const lastOverArray = isNewOver
     ? []
     : String(state.lastOver || "")
-        .split(" ")
-        .filter(Boolean);
+      .split(" ")
+      .filter(Boolean);
 
   const wicket = Math.random() < 0.06;
   const runs = wicket ? 0 : Math.floor(Math.random() * 7);
